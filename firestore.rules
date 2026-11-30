@@ -1,0 +1,47 @@
+rules_version = '2';
+
+// Regras de acesso do banco de dados (Firestore) da área do aluno.
+// Cole este arquivo inteiro em: Console do Firebase → Firestore Database → Regras → Publicar.
+//
+// admins/{uid}    quem administra a escola (criado à mão no console)
+// students/{uid}  um documento por aluno: name, email, level, active
+// classes/{id}    uma aula agendada: start, durationMin, title, studentIds, meetLink, lessonLink, notes, status
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function isActiveStudent() {
+      return signedIn()
+        && get(/databases/$(database)/documents/students/$(request.auth.uid)).data.active == true;
+    }
+
+    // Cada pessoa só consegue ver se ela mesma é administradora. Ninguém altera pelo site.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // O aluno lê só o próprio cadastro. Só a administração cria, edita ou apaga.
+    match /students/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow write: if isAdmin();
+    }
+
+    // O aluno ativo lê só as aulas em que está incluído. Só a administração cria, edita ou apaga.
+    match /classes/{classId} {
+      allow read: if isAdmin()
+        || (isActiveStudent() && request.auth.uid in resource.data.studentIds);
+      allow write: if isAdmin();
+    }
+
+    // Qualquer outra coleção fica fechada.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
