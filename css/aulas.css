@@ -158,3 +158,5 @@ mark.s { background: none; color: var(--accent); font-weight: 700; }
 
 /* Esta página não tem a barra fixa de agendamento do celular */
 @media (max-width: 720px) { body { padding-bottom: 0; } }
+
+.back-area { justify-self: start; }

@@ -309,3 +309,14 @@ summary { min-height: 48px; }
   .brand span { font-size: 0.98rem; }
   .nav a[data-nav="inicio"] { display: none; }
 }
+
+/* Botão "Área do aluno" no menu: texto curto no celular */
+.nav-short { display: none; }
+@media (max-width: 720px) { .nav .nav-area { display: inline-flex; } }
+@media (max-width: 480px) {
+  .nav-area .nav-long { display: none; }
+  .nav-area .nav-short { display: inline; }
+  .nav .nav-area { min-height: 36px; padding: 0.3rem 0.7rem; font-size: 0.88rem; }
+}
+/* No celular falta espaço: "Como funciona" sai do menu (continua no botão da página e no rodapé) */
+@media (max-width: 480px) { .nav a[data-nav="como-funciona"] { display: none; } }

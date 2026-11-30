@@ -1,2 +1,5 @@
 # Logs do emulador do Firebase
 *-debug.log
+
+# Configuração local do Claude (servidor de visualização)
+.claude/
