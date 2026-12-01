@@ -126,8 +126,8 @@ $("#copy-btn").addEventListener("click", async () => {
 });
 $("#edit-btn").addEventListener("click", () => { setState("form"); $("#nome").focus(); });
 
-/* Menu suspenso do celular: abre e fecha pelo botão "Menu"; fecha ao escolher um item,
-   ao tocar fora, com a tecla Esc ou quando a tela fica larga de novo. */
+/* Menu suspenso (computador e celular): abre e fecha pelo botão "Menu";
+   fecha ao escolher um item, ao clicar fora ou com a tecla Esc. */
 const menuBtn = $("#menu-toggle");
 const menu = $("#menu-principal");
 function setMenu(open) {
@@ -142,6 +142,5 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); }
 });
-window.matchMedia("(min-width: 721px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
 updateDepth();
