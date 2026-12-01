@@ -78,3 +78,32 @@ dialog::backdrop { background: rgba(4, 15, 24, 0.6); }
 /* No celular o site esconde botões do menu; aqui o "Sair" precisa continuar visível. */
 @media (max-width: 720px) { .nav #logout:not([hidden]) { display: inline-flex; } }
 @media (max-width: 480px) { .who { display: none; } }
+
+/* ===== Frequência ===== */
+.st-freq { font-family: var(--font-mono); font-size: 0.9rem; color: var(--teal); }
+.badge-done { border-color: var(--teal); color: var(--teal); }
+.badge-present { border-color: var(--teal); color: var(--teal); }
+.badge-absent { border-color: var(--accent); color: var(--accent); }
+.badge-excused { border-color: var(--muted); color: var(--muted); }
+.cls-main .att-sum { font-family: var(--font-mono); font-size: 0.82rem; color: var(--teal); }
+.cls-main .summary b { color: var(--ink); font-weight: 600; }
+.stu-freq { font-family: var(--font-mono); font-size: 0.78rem; color: var(--teal) !important; }
+.stu-freq.is-low { color: var(--accent) !important; }
+
+.att-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; }
+.att-list { display: grid; gap: 0.5rem; }
+.att-row { margin: 0; padding: 0.6rem 0.8rem; border: 1.5px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; align-items: center; }
+.att-row legend { float: left; padding: 0; font-weight: 600; }
+.att-opts { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.att-opt { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0.3rem 0.75rem; border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer; font-size: 0.9rem; font-weight: 500; }
+.att-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.att-opt:has(input:focus-visible) { outline: 3px solid var(--teal); outline-offset: 2px; }
+.att-present:has(input:checked) { background: var(--teal); border-color: var(--teal); color: var(--bg); }
+.att-absent:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.att-excused:has(input:checked) { background: var(--muted); border-color: var(--muted); color: var(--bg); }
+@media (max-width: 600px) { .att-row { grid-template-columns: minmax(0, 1fr); } }
+
+.hist { margin: 0; padding: 0; list-style: none; display: grid; max-height: 55vh; overflow: auto; }
+.hist-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; padding-block: 0.6rem; border-top: 1px solid var(--line); }
+.hist-date { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hist .badge { margin-left: 0; }

@@ -39,6 +39,14 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Frequência: um documento por aluno e por aula ({aula}_{aluno}).
+    // O aluno ativo lê só a própria presença. Só a administração registra.
+    match /attendance/{recordId} {
+      allow read: if isAdmin()
+        || (isActiveStudent() && resource.data.studentId == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
     // Qualquer outra coleção fica fechada.
     match /{document=**} {
       allow read, write: if false;

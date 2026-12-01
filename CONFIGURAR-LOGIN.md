@@ -50,9 +50,23 @@ Pronto. Abra `seu-dominio/area.html`, entre com o seu e-mail e você verá o pai
   Se ele não receber, use **Reenviar senha** (e peça para olhar o spam).
 - **Agendar aula:** aba **Aulas** → **Agendar aula**. Uma aula pode ter um ou vários alunos.
   Dá para repetir toda semana por 4, 8, 12 ou 24 semanas.
+- **Finalizar aula e marcar presença:** depois do horário de início, a aula ganha o botão
+  **Finalizar**. Marque cada aluno como Presente, Falta ou Justificada e, se quiser,
+  escreva um resumo do que foi visto (os alunos veem o resumo). Para corrigir depois,
+  use **Frequência** na mesma aula; **Reabrir aula** desfaz a finalização.
+- **Frequência:** na aba **Alunos**, cada aluno mostra a porcentagem de presença
+  (em laranja quando fica abaixo de 75%). O botão **Frequência** abre o histórico aula a aula.
+  A porcentagem conta presenças sobre todas as aulas finalizadas; faltas justificadas
+  aparecem separadas, mas contam como ausência.
 - **Aluno que saiu:** use **Desativar**. Ele deixa de ver as aulas, e o histórico fica guardado.
-- **O aluno** entra em `area.html` e vê as próximas aulas, o botão para entrar na chamada
-  e o link para as lições do nível dele.
+- **O aluno** entra em `area.html` e vê as próximas aulas, o botão para entrar na chamada,
+  a própria frequência, a presença em cada aula e o link para as lições do nível dele.
+  Numa turma, ninguém vê a presença dos colegas.
+
+## Quando as regras mudarem
+
+Sempre que o arquivo `firestore.rules` for atualizado no repositório, cole a nova versão
+em **Firestore Database** → **Regras** e clique em **Publicar**. O site não faz isso sozinho.
 
 ## Limites do plano gratuito
 
