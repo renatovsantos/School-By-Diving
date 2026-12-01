@@ -16,6 +16,23 @@ import { firebaseConfig } from "./firebase-config.js";
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const LEVELS = { basic: "Basic (A1–A2)", intermediate: "Intermediate (B1–B2)", advanced: "Advanced (C1–C2)" };
+/* Frequência: um documento por aluno e por aula em attendance/{aula}_{aluno},
+   para que, numa turma, um aluno não veja a presença dos colegas. */
+const ATT = { present: "Presente", absent: "Falta", excused: "Falta justificada" };
+
+/* Resumo de frequência a partir de uma lista de registros { status } */
+function freq(records) {
+  const n = { present: 0, absent: 0, excused: 0 };
+  records.forEach((r) => { if (n[r.status] != null) n[r.status]++; });
+  const total = n.present + n.absent + n.excused;
+  return Object.assign(n, { total, pct: total ? Math.round((n.present / total) * 100) : null });
+}
+function freqText(f) {
+  if (!f.total) return "Nenhuma aula finalizada ainda";
+  let t = "Presença em " + f.present + " de " + f.total + (f.total === 1 ? " aula" : " aulas") + " (" + f.pct + "%)";
+  if (f.excused) t += " · " + f.excused + (f.excused === 1 ? " falta justificada" : " faltas justificadas");
+  return t;
+}
 
 /* ---------- Telas ---------- */
 function view(name) {
@@ -95,19 +112,29 @@ function renderClasses(list, classes, opts) {
     const day = fmtDay.format(c.start);
     if (day !== lastDay) { list.append(el("li", { class: "day", text: day })); lastDay = day; }
     const canceled = c.status === "canceled";
+    const done = c.status === "done";
     const details = [];
     if (opts.names) {
       const names = (c.studentIds || []).map((id) => opts.names(id));
       details.push(el("p", { text: names.length ? names.join(", ") : "Nenhum aluno" }));
     }
+    if (opts.names && done && c.attendanceSummary) {
+      const s = c.attendanceSummary;
+      details.push(el("p", { class: "att-sum", text: s.present + (s.present === 1 ? " presente" : " presentes") + " · " + s.absent + (s.absent === 1 ? " falta" : " faltas") + (s.excused ? " · " + s.excused + " justificada" + (s.excused === 1 ? "" : "s") : "") }));
+    }
     if (c.notes) details.push(el("p", { text: c.notes }));
-    list.append(el("li", { class: "cls" + (canceled ? " is-canceled" : "") }, [
+    if (done && c.summary) details.push(el("p", { class: "summary" }, [el("b", { text: "Resumo: " }), document.createTextNode(c.summary)]));
+    let badge = null;
+    if (canceled) badge = el("span", { class: "badge", text: "Cancelada" });
+    else if (opts.badge) badge = opts.badge(c);
+    else if (done) badge = el("span", { class: "badge badge-done", text: "Finalizada" });
+    list.append(el("li", { class: "cls" + (canceled ? " is-canceled" : "") + (done ? " is-done" : "") }, [
       el("div", { class: "cls-time" }, [
         el("b", { text: fmtTime.format(c.start) }),
         el("small", { text: "até " + fmtTime.format(endOf(c)) })
       ]),
       el("div", { class: "cls-main" }, [
-        el("h3", {}, [document.createTextNode(c.title || "Aula"), canceled ? el("span", { class: "badge", text: "Cancelada" }) : null])
+        el("h3", {}, [document.createTextNode(c.title || "Aula"), badge])
       ].concat(details)),
       el("div", { class: "cls-actions" }, opts.actions(c))
     ]));
@@ -198,15 +225,30 @@ async function startStudent(user, me) {
   $("#st-lessons").href = "aulas.html#" + (LEVELS[me.level] ? me.level : "basic");
   view("student");
 
-  const snap = await getDocs(query(collection(db, "classes"), where("studentIds", "array-contains", user.uid)));
+  const [snap, attSnap] = await Promise.all([
+    getDocs(query(collection(db, "classes"), where("studentIds", "array-contains", user.uid))),
+    // Se as regras novas ainda não foram publicadas, a página funciona sem a frequência.
+    getDocs(query(collection(db, "attendance"), where("studentId", "==", user.uid)))
+      .catch((err) => { console.error(err); return { docs: [] }; })
+  ]);
   const all = snap.docs.map(readClass).sort((a, b) => a.start - b.start);
+  const mine = {};
+  attSnap.docs.forEach((d) => { mine[d.data().classId] = d.data().status; });
+  $("#st-freq").textContent = freqText(freq(attSnap.docs.map((d) => d.data())));
+
   const today = startOfToday();
   const next = all.filter((c) => c.start >= today);
   const past = all.filter((c) => c.start < today).reverse();
+  // Na aula finalizada, o aluno vê a própria presença no lugar de "Finalizada".
+  const badge = (c) => {
+    const st = c.status === "done" && mine[c.id];
+    return st ? el("span", { class: "badge badge-" + st, text: ATT[st] }) : null;
+  };
 
   const now = new Date();
   renderClasses($("#st-next"), next, {
     empty: "Nenhuma aula agendada por enquanto.",
+    badge,
     actions: (c) => {
       const out = [];
       const meet = safeUrl(c.meetLink);
@@ -218,6 +260,7 @@ async function startStudent(user, me) {
   });
   renderClasses($("#st-past"), past, {
     empty: "Suas aulas concluídas vão aparecer aqui.",
+    badge,
     actions: (c) => {
       const lesson = safeUrl(c.lessonLink);
       return lesson ? [el("a", { class: "btn btn-ghost btn-sm", href: lesson, text: "Rever lição" })] : [];
@@ -240,12 +283,20 @@ $("#st-password").addEventListener("click", async () => {
 let students = [];          // [{ id, name, email, level, active }]
 let when = "next";          // "next" | "past"
 let editing = null;         // aula em edição, ou null para nova
+let attendance = [];        // [{ id, classId, studentId, status, start: Date, title }]
 
 const nameOf = (id) => { const s = students.find((x) => x.id === id); return s ? s.name : "(aluno removido)"; };
 
 async function startAdmin() {
   view("admin");
+  await loadAttendance();
   await Promise.all([loadStudents(), loadClasses()]);
+}
+
+async function loadAttendance() {
+  // Se as regras novas ainda não foram publicadas, o painel funciona sem a frequência.
+  const snap = await getDocs(collection(db, "attendance")).catch((err) => { console.error(err); return { docs: [] }; });
+  attendance = snap.docs.map((d) => Object.assign({ id: d.id }, d.data(), { start: d.data().start.toDate() }));
 }
 
 /* ---------- Abas ---------- */
@@ -282,13 +333,16 @@ function renderStudents() {
       await updateDoc(doc(db, "students", s.id), { level: e.target.value });
       s.level = e.target.value;
     } }, Object.entries(LEVELS).map(([v, t]) => el("option", { value: v, text: t, selected: s.level === v })));
+    const f = freq(attendance.filter((a) => a.studentId === s.id));
     list.append(el("li", { class: "stu" + (s.active ? "" : " is-off") }, [
       el("div", { class: "stu-id" }, [
         el("b", {}, [document.createTextNode(s.name), s.active ? null : el("span", { class: "badge", text: "Inativo" })]),
-        el("span", { text: s.email })
+        el("span", { text: s.email }),
+        el("span", { class: "stu-freq" + (f.total && f.pct < 75 ? " is-low" : ""), text: freqText(f) })
       ]),
       el("div", { class: "stu-ctl" }, [
         level,
+        el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Frequência", onclick: () => openHistory(s) }),
         el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Reenviar senha", onclick: async (e) => {
           const b = e.currentTarget;
           b.disabled = true;
@@ -363,14 +417,23 @@ async function loadClasses() {
       const out = [];
       const meet = safeUrl(c.meetLink);
       if (meet) out.push(el("a", { class: "btn btn-ghost btn-sm", href: meet, target: "_blank", rel: "noopener", text: "Link" }));
+      // Finalizar fica disponível a partir do horário de início da aula.
+      if (c.status === "done") out.push(el("button", { class: "btn btn-sm", type: "button", text: "Frequência", onclick: () => openFinish(c) }));
+      else if (c.status !== "canceled" && c.start <= new Date()) out.push(el("button", { class: "btn btn-sm", type: "button", text: "Finalizar", onclick: () => openFinish(c) }));
       out.push(el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Editar", onclick: () => openClass(c) }));
-      out.push(el("button", { class: "btn btn-ghost btn-sm", type: "button", text: c.status === "canceled" ? "Reativar" : "Cancelar", onclick: async () => {
+      if (c.status !== "done") out.push(el("button", { class: "btn btn-ghost btn-sm", type: "button", text: c.status === "canceled" ? "Reativar" : "Cancelar", onclick: async () => {
         await updateDoc(doc(db, "classes", c.id), { status: c.status === "canceled" ? "scheduled" : "canceled" });
         loadClasses();
       } }));
       out.push(el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Excluir", onclick: async () => {
-        if (!confirm("Excluir a aula \"" + (c.title || "Aula") + "\" de " + fmtDay.format(c.start) + "? Isso não pode ser desfeito.")) return;
-        await deleteDoc(doc(db, "classes", c.id));
+        const warn = c.status === "done" ? " A frequência registrada nessa aula também será apagada." : "";
+        if (!confirm("Excluir a aula \"" + (c.title || "Aula") + "\" de " + fmtDay.format(c.start) + "?" + warn + " Isso não pode ser desfeito.")) return;
+        const batch = writeBatch(db);
+        attendance.filter((a) => a.classId === c.id).forEach((a) => batch.delete(doc(db, "attendance", a.id)));
+        batch.delete(doc(db, "classes", c.id));
+        await batch.commit();
+        await loadAttendance();
+        renderStudents();
         loadClasses();
       } }));
       return out;
@@ -443,7 +506,21 @@ $("#class-form").addEventListener("submit", async (e) => {
   btn.disabled = true;
   try {
     if (editing) {
-      await updateDoc(doc(db, "classes", editing.id), Object.assign(data, { start: Timestamp.fromDate(start), updatedAt: serverTimestamp() }));
+      const batch = writeBatch(db);
+      const upd = Object.assign({}, data, { start: Timestamp.fromDate(start), updatedAt: serverTimestamp() });
+      if (editing.status === "done") {
+        const f = freq(attendance.filter((a) => a.classId === editing.id && studentIds.includes(a.studentId)));
+        upd.attendanceSummary = { present: f.present, absent: f.absent, excused: f.excused };
+      }
+      batch.update(doc(db, "classes", editing.id), upd);
+      // Aula já finalizada: a frequência acompanha a nova data e título;
+      // quem saiu da aula perde o registro (a frequência é refeita em "Frequência").
+      attendance.filter((a) => a.classId === editing.id).forEach((a) => {
+        if (studentIds.includes(a.studentId)) batch.update(doc(db, "attendance", a.id), { title, start: Timestamp.fromDate(start) });
+        else batch.delete(doc(db, "attendance", a.id));
+      });
+      await batch.commit();
+      if (editing.status === "done") { await loadAttendance(); renderStudents(); }
     } else {
       const batch = writeBatch(db);
       const seriesId = repeat > 1 ? crypto.randomUUID() : null;
@@ -465,3 +542,106 @@ $("#class-form").addEventListener("submit", async (e) => {
     btn.disabled = false;
   }
 });
+
+/* ---------- Finalizar aula e marcar presença ---------- */
+const fin = $("#finish-dialog");
+let finishing = null;
+$$("[data-close]", fin).forEach((b) => b.addEventListener("click", () => fin.close()));
+
+function openFinish(c) {
+  finishing = c;
+  const done = c.status === "done";
+  $("#fd-title").textContent = done ? "Frequência da aula" : "Finalizar aula";
+  $("#fd-when").textContent = (c.title || "Aula") + " · " + fmtDay.format(c.start) + ", " + fmtTime.format(c.start);
+  $("#f-summary").value = c.summary || "";
+  $("#finish-reopen").hidden = !done;
+  $("#finish-save").textContent = done ? "Salvar frequência" : "Finalizar aula";
+  msg("#finish-error");
+  const box = $("#f-students");
+  box.replaceChildren();
+  const ids = c.studentIds || [];
+  if (!ids.length) box.append(el("p", { class: "fine", text: "Essa aula não tem alunos. Edite a aula para incluir." }));
+  ids.forEach((id, i) => {
+    const prev = attendance.find((a) => a.classId === c.id && a.studentId === id);
+    const cur = prev ? prev.status : "present"; // padrão: presente
+    box.append(el("fieldset", { class: "att-row" }, [
+      el("legend", { text: nameOf(id) }),
+      el("div", { class: "att-opts" }, Object.entries(ATT).map(([v, t]) => el("label", { class: "att-opt att-" + v }, [
+        el("input", { type: "radio", name: "att-" + i, value: v, "data-student": id, checked: cur === v }),
+        el("span", { text: v === "excused" ? "Justificada" : t })
+      ])))
+    ]));
+  });
+  fin.showModal();
+}
+
+$("#all-present").addEventListener("click", () => {
+  $$("#f-students input[value=present]").forEach((i) => { i.checked = true; });
+});
+
+$("#finish-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const c = finishing;
+  const ids = c.studentIds || [];
+  const marks = {};
+  $$("#f-students input:checked").forEach((i) => { marks[i.dataset.student] = i.value; });
+  if (ids.some((id) => !marks[id])) return msg("#finish-error", "Marque a presença de todos os alunos.");
+  const btn = $("#finish-save");
+  btn.disabled = true;
+  try {
+    const batch = writeBatch(db);
+    const f = freq(ids.map((id) => ({ status: marks[id] })));
+    ids.forEach((id) => batch.set(doc(db, "attendance", c.id + "_" + id), {
+      classId: c.id, studentId: id, status: marks[id], start: Timestamp.fromDate(c.start), title: c.title || "Aula", updatedAt: serverTimestamp()
+    }));
+    // Registros de alunos que não estão mais na aula
+    attendance.filter((a) => a.classId === c.id && !ids.includes(a.studentId)).forEach((a) => batch.delete(doc(db, "attendance", a.id)));
+    batch.update(doc(db, "classes", c.id), {
+      status: "done", summary: $("#f-summary").value.trim(),
+      attendanceSummary: { present: f.present, absent: f.absent, excused: f.excused }, doneAt: serverTimestamp()
+    });
+    await batch.commit();
+    fin.close();
+    await loadAttendance();
+    renderStudents();
+    await loadClasses();
+  } catch (err) {
+    console.error(err);
+    msg("#finish-error", "Não foi possível salvar. Verifique sua conexão e tente de novo.");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* Desfaz a finalização: a aula volta a "agendada" e a frequência dela é apagada. */
+$("#finish-reopen").addEventListener("click", async () => {
+  const c = finishing;
+  if (!confirm("Reabrir a aula? A frequência registrada nela será apagada.")) return;
+  const batch = writeBatch(db);
+  attendance.filter((a) => a.classId === c.id).forEach((a) => batch.delete(doc(db, "attendance", a.id)));
+  batch.update(doc(db, "classes", c.id), { status: "scheduled", attendanceSummary: null, doneAt: null });
+  await batch.commit();
+  fin.close();
+  await loadAttendance();
+  renderStudents();
+  await loadClasses();
+});
+
+/* ---------- Histórico de frequência de um aluno ---------- */
+const hist = $("#history-dialog");
+$$("[data-close]", hist).forEach((b) => b.addEventListener("click", () => hist.close()));
+
+function openHistory(s) {
+  const recs = attendance.filter((a) => a.studentId === s.id).sort((a, b) => b.start - a.start);
+  $("#hd-title").textContent = s.name;
+  $("#hd-sum").textContent = freqText(freq(recs));
+  const list = $("#hd-list");
+  list.replaceChildren();
+  if (!recs.length) list.append(el("li", { class: "empty", text: "Nenhuma aula finalizada com esse aluno." }));
+  recs.forEach((a) => list.append(el("li", { class: "hist-row" }, [
+    el("span", { class: "hist-date", text: a.start.toLocaleDateString("pt-BR") }),
+    el("span", { text: a.title }),
+    el("span", { class: "badge badge-" + a.status, text: ATT[a.status] || a.status })
+  ])));
+  hist.showModal();
+}

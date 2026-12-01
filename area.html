@@ -96,6 +96,7 @@
       <div class="wrap">
         <span class="eyebrow" id="st-level">Nível</span>
         <h1 id="st-hello" tabindex="-1">Olá!</h1>
+        <p class="st-freq" id="st-freq"></p>
         <div class="btn-row">
           <a class="btn" id="st-lessons" href="aulas.html">Ver as lições do meu nível</a>
           <button class="btn btn-ghost" type="button" id="st-password">Trocar minha senha</button>
@@ -219,6 +220,43 @@
       <button class="btn btn-ghost" type="button" data-close>Cancelar</button>
     </div>
   </form>
+</dialog>
+
+<!-- Finalizar aula / editar frequência -->
+<dialog id="finish-dialog" aria-labelledby="fd-title">
+  <form id="finish-form" method="dialog" novalidate class="stack">
+    <div class="dlg-head">
+      <div><h2 id="fd-title">Finalizar aula</h2><p class="fine" id="fd-when"></p></div>
+      <button class="x" type="button" data-close aria-label="Fechar">×</button>
+    </div>
+    <div class="att-head">
+      <b>Presença</b>
+      <button class="linkish" type="button" id="all-present">Marcar todos como presentes</button>
+    </div>
+    <div id="f-students" class="att-list"></div>
+    <div class="field">
+      <label for="f-summary">Resumo da aula (opcional, os alunos veem)</label>
+      <textarea id="f-summary" rows="3" placeholder="Ex.: Revisamos o Simple Present e fizemos as atividades 1 e 2."></textarea>
+    </div>
+    <p class="form-error" id="finish-error" role="alert" hidden></p>
+    <div class="btn-row">
+      <button class="btn" type="submit" id="finish-save">Finalizar aula</button>
+      <button class="btn btn-ghost" type="button" data-close>Cancelar</button>
+      <button class="linkish" type="button" id="finish-reopen" hidden>Reabrir aula</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Histórico de frequência de um aluno -->
+<dialog id="history-dialog" aria-labelledby="hd-title">
+  <div class="stack">
+    <div class="dlg-head">
+      <div><span class="eyebrow">Frequência</span><h2 id="hd-title">Aluno</h2></div>
+      <button class="x" type="button" data-close aria-label="Fechar">×</button>
+    </div>
+    <p id="hd-sum"></p>
+    <ul class="hist" id="hd-list"></ul>
+  </div>
 </dialog>
 
 <footer class="footer z-abyss">
