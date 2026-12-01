@@ -310,13 +310,27 @@ summary { min-height: 48px; }
   .nav a[data-nav="inicio"] { display: none; }
 }
 
-/* Botão "Área do aluno" no menu: texto curto no celular */
-.nav-short { display: none; }
-@media (max-width: 720px) { .nav .nav-area { display: inline-flex; } }
-@media (max-width: 480px) {
-  .nav-area .nav-long { display: none; }
-  .nav-area .nav-short { display: inline; }
-  .nav .nav-area { min-height: 36px; padding: 0.3rem 0.7rem; font-size: 0.88rem; }
+/* ===== Menu suspenso no celular (página inicial: .nav-menu + botão .menu-toggle) ===== */
+.menu-toggle { display: none; }
+@media (max-width: 720px) {
+  .site-header .bar { position: relative; flex-wrap: nowrap; }
+  .menu-toggle {
+    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.4rem 0.8rem;
+    border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink);
+    font: 600 0.95rem var(--font-body); cursor: pointer; touch-action: manipulation;
+  }
+  .menu-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .menu-toggle .i-close, .menu-toggle[aria-expanded="true"] .i-open { display: none; }
+  .menu-toggle[aria-expanded="true"] .i-close { display: inline; }
+
+  /* A lista fica fechada até tocar em "Menu"; aberta, ocupa a largura toda abaixo do cabeçalho. */
+  .nav.nav-menu { display: none; }
+  .nav.nav-menu.is-open {
+    display: grid; gap: 0.25rem; position: absolute; top: calc(100% + 1px); left: 0; right: 0; z-index: 25;
+    padding: 0.75rem max(16px, env(safe-area-inset-right, 0px)) 1rem max(16px, env(safe-area-inset-left, 0px));
+    background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px -24px var(--ink);
+  }
+  .nav.nav-menu.is-open a:not(.btn) { display: block; padding: 0.75rem 0.25rem; font-size: 1.05rem; border-bottom: 1px solid var(--line); }
+  .nav.nav-menu.is-open a[aria-current="page"] { border-bottom-color: var(--accent); }
+  .nav.nav-menu.is-open .btn { display: flex; width: 100%; min-height: 48px; margin-top: 0.5rem; font-size: 1rem; }
 }
-/* No celular falta espaço: "Como funciona" sai do menu (continua no botão da página e no rodapé) */
-@media (max-width: 480px) { .nav a[data-nav="como-funciona"] { display: none; } }

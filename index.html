@@ -27,12 +27,16 @@
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke="currentColor" stroke-width="2.5"/><path d="M7.5 19.5c2.2-3 4.4-3 6.6 0s4.4 3 6.6 0 3.2-2.2 4.6-1.6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="19.5" cy="10.5" r="2.2" fill="var(--accent)"/><circle cx="13.5" cy="12.5" r="1.3" fill="var(--accent)"/></svg>
       <span>School <em>By</em> Diving</span>
     </a>
-    <nav class="nav" aria-label="Principal">
+    <!-- No celular, os itens do menu ficam numa lista suspensa aberta por este botão -->
+    <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu-principal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="nav nav-menu" id="menu-principal" aria-label="Principal">
       <a href="#inicio" data-nav="inicio">Início</a>
       <a href="#como-funciona" data-nav="como-funciona">Como funciona</a>
-      <a href="nivelamento.html">Teste<span class="nav-long"> de nível</span></a>
       <a class="btn btn-sm" href="#agendar" data-goto="agendar">Aula experimental</a>
-      <a class="btn btn-ghost btn-sm nav-area" href="area.html"><span class="nav-long">Área do aluno</span><span class="nav-short">Entrar</span></a>
+      <a class="btn btn-ghost btn-sm nav-area" href="area.html">Área do aluno</a>
     </nav>
   </div>
 </header>
@@ -150,7 +154,7 @@
       <div class="section-head">
         <span class="eyebrow">Níveis</span>
         <h2 id="h-niveis">Do raso ao fundo: escolha onde começar.</h2>
-        <p class="lead">Cada nível do quadro europeu (CEFR) corresponde a uma profundidade. O teste inicial mostra em qual você entra.</p>
+        <p class="lead">Cada nível do quadro europeu (CEFR) corresponde a uma profundidade. A escola aplica um teste de nivelamento para mostrar em qual você entra.</p>
       </div>
       <ol class="levels">
         <li class="level" style="--d:0"><span class="depth-n">0 m</span><div><h3>Superfície <span class="code">A1</span></h3><p>Primeiras frases, apresentações e rotina básica. Você ganha confiança para abrir a boca.</p><div class="bar-track"><span></span></div></div></li>
@@ -161,9 +165,6 @@
         <li class="level" style="--d:40"><span class="depth-n">40 m</span><div><h3>Maestria <span class="code">C2</span></h3><p>Domínio próximo ao de um falante nativo, em qualquer contexto.</p><div class="bar-track"><span></span></div></div></li>
       </ol>
       <p class="caption">40 m é o limite do mergulho recreativo. Aqui, é o topo da escala.</p>
-      <div class="btn-row" style="margin-top:2rem">
-        <a class="btn" href="nivelamento.html">Fazer o teste de nível</a>
-      </div>
     </div>
   </section>
 
@@ -285,7 +286,7 @@
   <div class="wrap footer-in">
     <a class="brand" href="#inicio" data-nav="inicio"><span>School <em>By</em> Diving</span></a>
     <span>© 2026 School By Diving. Todos os direitos reservados.</span>
-    <span><a href="#inicio" data-nav="inicio">Início</a> · <a href="#como-funciona" data-nav="como-funciona">Como funciona</a> · <a href="nivelamento.html">Teste de nível</a> · <a href="area.html">Área do aluno</a></span>
+    <span><a href="#inicio" data-nav="inicio">Início</a> · <a href="#como-funciona" data-nav="como-funciona">Como funciona</a> · <a href="area.html">Área do aluno</a></span>
   </div>
 </footer>
 

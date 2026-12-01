@@ -126,4 +126,22 @@ $("#copy-btn").addEventListener("click", async () => {
 });
 $("#edit-btn").addEventListener("click", () => { setState("form"); $("#nome").focus(); });
 
+/* Menu suspenso do celular: abre e fecha pelo botão "Menu"; fecha ao escolher um item,
+   ao tocar fora, com a tecla Esc ou quando a tela fica larga de novo. */
+const menuBtn = $("#menu-toggle");
+const menu = $("#menu-principal");
+function setMenu(open) {
+  menu.classList.toggle("is-open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+}
+menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
+menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("click", (e) => {
+  if (menu.classList.contains("is-open") && !e.target.closest("#menu-principal, #menu-toggle")) setMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); }
+});
+window.matchMedia("(min-width: 721px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+
 updateDepth();

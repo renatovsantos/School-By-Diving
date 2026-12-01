@@ -305,6 +305,23 @@ $$("[data-tab]").forEach((b) => b.addEventListener("click", () => {
   $$("[data-tab]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   $$("[data-tabpanel]").forEach((p) => { p.hidden = p.dataset.tabpanel !== b.dataset.tab; });
 }));
+
+/* ---------- Teste de nivelamento (aba só do painel da escola) ---------- */
+const testUrl = new URL("nivelamento.html", location.href).href;
+$("#test-link").value = testUrl;
+$("#test-whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(
+  "Olá! Este é o teste de nivelamento de inglês da School By Diving. São 20 questões, cerca de 15 minutos. " +
+  "Ao terminar, baixe o PDF do resultado e envie para a escola: " + testUrl);
+$("#test-link").addEventListener("focus", (e) => e.target.select());
+$("#test-copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(testUrl);
+    $("#test-status").textContent = "Link copiado. Agora é só colar na conversa.";
+  } catch (err) {
+    $("#test-link").select();
+    $("#test-status").textContent = "Não foi possível copiar sozinho. O link está selecionado: use Ctrl + C.";
+  }
+});
 $$("[data-when]").forEach((b) => b.addEventListener("click", () => {
   when = b.dataset.when;
   $$("[data-when]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));

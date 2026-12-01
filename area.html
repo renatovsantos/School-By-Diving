@@ -127,6 +127,31 @@
         <div class="seg-bar adm-tabs" role="group" aria-label="Seção do painel">
           <button class="seg" type="button" data-tab="classes" aria-pressed="true">Aulas<small id="count-classes">agenda</small></button>
           <button class="seg" type="button" data-tab="students" aria-pressed="false">Alunos<small id="count-students">cadastro</small></button>
+          <button class="seg" type="button" data-tab="test" aria-pressed="false">Teste de nível<small>enviar link</small></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teste de nivelamento: só aparece no painel da escola, para enviar o link a quem vai fazer o teste -->
+    <section class="section z-surface adm-panel" data-tabpanel="test" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Teste de nivelamento</span>
+          <h2>Enviar o teste de nível</h2>
+          <p class="lead">O teste não aparece mais no site nem para os alunos. Copie o link abaixo e envie para quem vai fazer o teste, por WhatsApp ou e-mail.</p>
+        </div>
+        <div class="card test-card">
+          <div class="field">
+            <label for="test-link">Link do teste</label>
+            <input id="test-link" type="text" readonly>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="test-copy">Copiar link</button>
+            <a class="btn btn-ghost" id="test-whatsapp" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+            <a class="btn btn-ghost" id="test-open" href="nivelamento.html" target="_blank" rel="noopener">Abrir o teste</a>
+          </div>
+          <p class="fine" id="test-status" role="status" aria-live="polite"></p>
+          <p class="fine">O resultado sai em PDF no próprio teste. Peça para a pessoa enviar o PDF de volta para a escola.</p>
         </div>
       </div>
     </section>
@@ -270,7 +295,7 @@
   <div class="wrap footer-in">
     <a class="brand" href="index.html#inicio"><span>School <em>By</em> Diving</span></a>
     <span>© 2026 School By Diving. Todos os direitos reservados.</span>
-    <span><a href="index.html#inicio">Início</a> · <a href="index.html#como-funciona">Como funciona</a> · <a href="nivelamento.html">Teste de nível</a></span>
+    <span><a href="index.html#inicio">Início</a> · <a href="index.html#como-funciona">Como funciona</a></span>
   </div>
 </footer>
 
