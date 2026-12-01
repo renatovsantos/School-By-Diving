@@ -160,3 +160,43 @@ mark.s { background: none; color: var(--accent); font-weight: 700; }
 @media (max-width: 720px) { body { padding-bottom: 0; } }
 
 .back-area { justify-self: start; }
+
+/* ===== Níveis e temas lado a lado ===== */
+.lv-pick { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; margin-top: 0.75rem; }
+.lv-group { display: grid; gap: 0.4rem; flex: 3 1 30rem; min-width: 0; }
+.lv-group-topics { flex: 1 1 11rem; padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.lv-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lv-pick .lv-tabs { margin-top: 0; max-width: none; }
+.lv-topics { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 720px) {
+  .lv-group-topics { padding-left: 0; border-left: 0; }
+}
+
+/* ===== Vocabulário com imagens ===== */
+/* Os ícones são verde-azulados com fundo transparente: ficam sempre num quadro claro, também no modo escuro. */
+.ico { flex: none; display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 14px; background: #EAF3F2; border: 1px solid #BFD5D6; }
+.ico img { width: 72%; height: 72%; object-fit: contain; }
+.ico-lg { width: 4.75rem; height: 4.75rem; }
+.place-intro { display: flex; align-items: center; gap: 1rem; }
+.vocab { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.75rem; }
+.v-card { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.85rem; border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+.v-text { display: grid; gap: 0.15rem; min-width: 0; }
+.v-word { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.2; }
+.v-alt { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.03em; color: var(--accent); }
+.v-text p { color: var(--muted); font-size: 0.95rem; line-height: 1.45; margin-top: 0.2rem; }
+
+.quiz { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.75rem; }
+.quiz li { display: grid; justify-items: center; gap: 0.35rem; }
+.quiz .ico { width: 5.5rem; height: 5.5rem; }
+.q-n { font-family: var(--font-mono); font-size: 0.85rem; color: var(--teal); }
+.answers-2col { columns: 2 12rem; display: block !important; }
+
+.dialogue { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+.dialogue li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.6rem 0.9rem; border-radius: 12px; background: var(--bg); }
+.z-deep .dialogue li, .z-abyss .dialogue li { background: rgba(0, 0, 0, 0.2); }
+.dialogue b { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); padding-top: 0.2rem; }
+.dialogue .d-visitor b { color: var(--accent); }
+@media (max-width: 480px) {
+  .dialogue li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .ico { width: 3.6rem; height: 3.6rem; }
+}

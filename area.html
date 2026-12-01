@@ -140,10 +140,17 @@
             <button class="btn" type="button" id="new-class">Agendar aula</button>
           </div>
         </div>
-        <div class="seg-bar adm-filter" role="group" aria-label="Período">
-          <button class="seg" type="button" data-when="next" aria-pressed="true">Próximas</button>
-          <button class="seg" type="button" data-when="past" aria-pressed="false">Anteriores</button>
+        <div class="adm-filters">
+          <div class="seg-bar adm-filter" role="group" aria-label="Período">
+            <button class="seg" type="button" data-when="next" aria-pressed="true">Próximas</button>
+            <button class="seg" type="button" data-when="past" aria-pressed="false">Anteriores</button>
+          </div>
+          <div class="field filter-student">
+            <label for="filter-student">Aluno</label>
+            <select id="filter-student"><option value="">Todos os alunos</option></select>
+          </div>
         </div>
+        <p class="filter-info" id="filter-info" role="status" aria-live="polite" hidden></p>
         <ol class="classes" id="adm-classes"></ol>
       </div>
     </section>

@@ -40,12 +40,23 @@
     <div class="wrap">
       <span class="eyebrow">Class materials</span>
       <h1 id="h-lessons">Lessons</h1>
-      <p class="lead">Choose your level to see the lessons. Every lesson has the explanation, examples and activities we use in class.</p>
+      <p class="lead">Choose your level or a topic to see the lessons. Every lesson has the explanation, examples and activities we use in class.</p>
       <a class="btn btn-ghost btn-sm back-area" href="area.html" lang="pt-BR">← Voltar à área do aluno</a>
-      <div class="lv-tabs seg-bar" role="group" aria-label="Level">
-        <button class="seg lv-tab" type="button" aria-controls="lv-basic" aria-pressed="true" data-level="basic">Basic<small>A1 · A2 · surface</small></button>
-        <button class="seg lv-tab" type="button" aria-controls="lv-intermediate" aria-pressed="false" data-level="intermediate">Intermediate<small>B1 · B2 · deep</small></button>
-        <button class="seg lv-tab" type="button" aria-controls="lv-advanced" aria-pressed="false" data-level="advanced">Advanced<small>C1 · C2 · abyss</small></button>
+      <div class="lv-pick">
+        <div class="lv-group">
+          <span class="lv-label" id="lbl-levels">Levels</span>
+          <div class="lv-tabs seg-bar" role="group" aria-labelledby="lbl-levels">
+            <button class="seg lv-tab" type="button" aria-controls="lv-basic" aria-pressed="true" data-level="basic">Basic<small>A1 · A2 · surface</small></button>
+            <button class="seg lv-tab" type="button" aria-controls="lv-intermediate" aria-pressed="false" data-level="intermediate">Intermediate<small>B1 · B2 · deep</small></button>
+            <button class="seg lv-tab" type="button" aria-controls="lv-advanced" aria-pressed="false" data-level="advanced">Advanced<small>C1 · C2 · abyss</small></button>
+          </div>
+        </div>
+        <div class="lv-group lv-group-topics">
+          <span class="lv-label" id="lbl-topics">Topics</span>
+          <div class="lv-tabs lv-topics seg-bar" role="group" aria-labelledby="lbl-topics">
+            <button class="seg lv-tab" type="button" aria-controls="lv-vocabulary" aria-pressed="false" data-level="vocabulary">Vocabulary<small>all levels</small></button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="lv-hero-foot"></div>
@@ -393,6 +404,347 @@
         </div>
         <p class="empty">No lessons here yet. New lessons will appear here soon.</p>
       </div>
+    </div>
+  </section>
+  <!-- ===================== VOCABULARY (tema, separado dos níveis) ===================== -->
+  <section class="lv-panel z-surface" id="lv-vocabulary" data-panel="vocabulary" hidden>
+    <div class="wrap">
+      <div data-list>
+        <div class="section-head">
+          <span class="eyebrow">Vocabulary · all levels</span>
+          <h2>Vocabulary lessons</h2>
+        </div>
+        <ul class="lessons">
+          <li>
+            <a class="lesson-card" href="#vocabulary/household">
+              <span class="code">VOCABULARY · 108 WORDS</span>
+              <h3>Household Vocabulary</h3>
+              <p>Useful words for the things we use at home every day, room by room, with pictures and example sentences.</p>
+              <span class="go">Open lesson →</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ===== Lição: Household Vocabulary (Household Vocabulary.pptx) ===== -->
+      <article data-lesson="household" hidden aria-labelledby="h-hv">
+        <a class="back" href="#vocabulary">← All Vocabulary lessons</a>
+        <header class="lesson-top">
+          <span class="eyebrow">English vocabulary lesson</span>
+          <h2 id="h-hv" tabindex="-1">Household Vocabulary</h2>
+          <p class="lead">Useful words for the things we use at home every day.</p>
+          <ul class="chips"><li>108 words</li><li>9 places</li><li>Example sentences</li><li>Speaking practice</li></ul>
+        </header>
+        <div class="lesson-grid">
+          <details class="toc" open data-toc>
+            <summary>In this lesson</summary>
+            <ol></ol>
+          </details>
+          <div class="parts">
+            <section class="part" id="hv-warm-up">
+              <div class="part-head"><span class="part-n">Part 1</span><h3>Warm-up: talk to your partner</h3></div>
+              <ol class="tasks">
+                <li><span>Which room in your home do you spend the most time in?</span></li>
+                <li><span>What is the first thing you do when you get home?</span></li>
+                <li><span>What household item can’t you live without?</span></li>
+                <li><span>Can you name five things in your kitchen?</span></li>
+              </ol>
+            </section>
+            <section class="part" id="hv-living-room">
+              <div class="part-head"><span class="part-n">Part 2 · Place 1 of 9</span><h3>Living Room</h3></div>
+              <div class="place-intro"><span class="ico ico-lg"><img src="img/vocabulary/household/place-living-room.png" alt="" width="56" height="56" loading="lazy"></span><p class="note">Where we relax, watch TV and welcome guests</p></div>
+              <ul class="vocab">
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/sofa.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">sofa</b><span class="v-alt">Also: couch</span><p>We spend Sunday evenings on the sofa, watching a movie.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/armchair.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">armchair</b><p>Grandpa reads the newspaper in his favorite armchair.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/coffee-table.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">coffee table</b><p>Please don’t put your feet on the coffee table.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/tv.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">TV</b><span class="v-alt">Also: television</span><p>Could you turn off the TV? I’m trying to concentrate.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/remote-control.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">remote control</b><span class="v-alt">Also: remote</span><p>Where’s the remote control? I can’t find it anywhere!</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/bookshelf.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">bookshelf</b><p>She keeps all her favorite novels on the bookshelf.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/rug.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">rug</b><p>The cat loves sleeping on the soft rug.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/floor-lamp.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">floor lamp</b><p>A floor lamp in the corner makes the room feel cozy.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/picture-frame.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">picture frame</b><span class="v-alt">Also: photo frame</span><p>There’s a picture frame with our family photo on the shelf.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/houseplant.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">houseplant</b><p>This houseplant only needs water once a week.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/fireplace.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">fireplace</b><p>On cold nights, we light the fireplace and drink hot chocolate.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/wall-clock.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">wall clock</b><p>The wall clock is five minutes slow.</p></div></li>
+              </ul>
+            </section>
+            <section class="part" id="hv-kitchen">
+              <div class="part-head"><span class="part-n">Part 3 · Place 2 of 9</span><h3>Kitchen</h3></div>
+              <div class="place-intro"><span class="ico ico-lg"><img src="img/vocabulary/household/place-kitchen.png" alt="" width="56" height="56" loading="lazy"></span><p class="note">Where we cook, bake and share meals</p></div>
+              <ul class="vocab">
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/refrigerator.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">refrigerator</b><span class="v-alt">Also: fridge</span><p>There’s no milk left in the refrigerator.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/stove.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">stove</b><span class="v-alt">UK: cooker</span><p>Don’t leave the stove on when you go out.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/oven.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">oven</b><p>Preheat the oven to 180 degrees before baking the cake.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/microwave.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">microwave</b><p>I heat up my lunch in the microwave every day.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/toaster.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">toaster</b><p>I always burn the bread in this old toaster.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/blender.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">blender</b><p>She made a banana smoothie in the blender.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/coffee-maker.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">coffee maker</b><p>My coffee maker starts at 7 a.m., so I wake up to fresh coffee.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/sink.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">sink</b><p>Please don’t leave dirty dishes in the sink.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/tap.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">tap</b><span class="v-alt">US: faucet</span><p>The tap is dripping. We need to call a plumber.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/saucepan.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">saucepan</b><p>Heat the milk in a small saucepan.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/whisk.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">whisk</b><p>Use a whisk to beat the eggs until they’re fluffy.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/kitchen-scale.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">kitchen scale</b><p>Weigh the flour on the kitchen scale. You need 200 grams.</p></div></li>
+              </ul>
+            </section>
+            <section class="part" id="hv-dining-room">
+              <div class="part-head"><span class="part-n">Part 4 · Place 3 of 9</span><h3>Dining Room</h3></div>
+              <div class="place-intro"><span class="ico ico-lg"><img src="img/vocabulary/household/place-dining-room.png" alt="" width="56" height="56" loading="lazy"></span><p class="note">Where we eat together and celebrate</p></div>
+              <ul class="vocab">
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/dining-table.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">dining table</b><p>The dining table is big enough for ten people.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/chair.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">chair</b><p>Pull up a chair and join us for dinner!</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/plate.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">plate</b><p>Be careful! The plate is very hot.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/bowl.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">bowl</b><p>I’d like a bowl of soup, please.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/cutlery.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">cutlery</b><span class="v-alt">US: silverware</span><p>Can you set the table? We need cutlery for six people.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/knife.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">knife</b><p>Be careful with that knife. It’s really sharp.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/spoon.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">spoon</b><p>Stir the sugar into your tea with a spoon.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/wine-glass.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">wine glass</b><p>He raised his wine glass and made a toast.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/mug.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">mug</b><p>She held a warm mug of tea in both hands.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/teapot.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">teapot</b><p>Grandma pours the tea from her old teapot.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/vase.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">vase</b><p>There’s a vase of fresh flowers in the middle of the table.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/candle.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">candle</b><p>Let’s light a candle for a romantic dinner.</p></div></li>
+              </ul>
+            </section>
+            <section class="part" id="hv-bedroom">
+              <div class="part-head"><span class="part-n">Part 5 · Place 4 of 9</span><h3>Bedroom</h3></div>
+              <div class="place-intro"><span class="ico ico-lg"><img src="img/vocabulary/household/place-bedroom.png" alt="" width="56" height="56" loading="lazy"></span><p class="note">Where we sleep and keep our clothes</p></div>
+              <ul class="vocab">
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/bed.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">bed</b><p>I make my bed every morning.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/bunk-beds.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">bunk beds</b><p>My brother and I shared bunk beds as kids.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/mattress.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">mattress</b><p>This mattress is too hard. My back hurts.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/pillow.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">pillow</b><p>I can’t sleep without my favorite pillow.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/blanket.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">blanket</b><p>It’s cold tonight. Do you need an extra blanket?</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/alarm-clock.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">alarm clock</b><p>I set my alarm clock for six o’clock.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/bedside-lamp.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">bedside lamp</b><p>She switched off the bedside lamp and went to sleep.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/wardrobe.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">wardrobe</b><span class="v-alt">US: closet</span><p>All my winter clothes are in the wardrobe.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/chest-of-drawers.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">chest of drawers</b><span class="v-alt">US: dresser</span><p>Your socks are in the top drawer of the chest of drawers.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/hanger.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">hanger</b><p>Please put your jacket on a hanger.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/suitcase.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">suitcase</b><p>I packed my suitcase the night before the trip.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/curtains.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">curtains</b><p>Close the curtains. The sun is too bright.</p></div></li>
+              </ul>
+            </section>
+            <section class="part" id="hv-bathroom">
+              <div class="part-head"><span class="part-n">Part 6 · Place 5 of 9</span><h3>Bathroom</h3></div>
+              <div class="place-intro"><span class="ico ico-lg"><img src="img/vocabulary/household/place-bathroom.png" alt="" width="56" height="56" loading="lazy"></span><p class="note">Where we wash up and get ready</p></div>
+              <ul class="vocab">
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/bathtub.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">bathtub</b><span class="v-alt">Also: tub</span><p>I love a long, hot bath in the bathtub after work.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/shower.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">shower</b><p>I take a shower every morning before work.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/toilet.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">toilet</b><span class="v-alt">UK: loo</span><p>The toilet is clogged. Can you call a plumber?</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/towel.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">towel</b><p>Here’s a clean towel for you.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/soap.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">soap</b><p>Wash your hands with soap for twenty seconds.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/toothbrush.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">toothbrush</b><p>Don’t forget to pack your toothbrush.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/toilet-paper.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">toilet paper</b><span class="v-alt">UK: loo roll</span><p>We’ve run out of toilet paper. Can you buy some?</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/razor.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">razor</b><p>He uses an electric razor to shave every morning.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/comb.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">comb</b><p>She ran a comb through her wet hair.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/bathroom-scale.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">bathroom scale</b><p>I’m afraid to step on the bathroom scale after the holidays.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/hair-dryer.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">hair dryer</b><span class="v-alt">Also: hairdryer</span><p>Where’s my hair dryer? I’m running late!</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/mirror.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">mirror</b><p>She looked at herself in the bathroom mirror.</p></div></li>
+              </ul>
+            </section>
+            <section class="part" id="hv-cleaning-laundry">
+              <div class="part-head"><span class="part-n">Part 7 · Place 6 of 9</span><h3>Cleaning &amp; Laundry</h3></div>
+              <div class="place-intro"><span class="ico ico-lg"><img src="img/vocabulary/household/place-cleaning-laundry.png" alt="" width="56" height="56" loading="lazy"></span><p class="note">How we keep the house fresh and tidy</p></div>
+              <ul class="vocab">
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/washing-machine.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">washing machine</b><p>I put the dirty clothes in the washing machine.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/iron.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">iron</b><span class="v-alt">Also a verb: to iron</span><p>Be careful! The iron is very hot.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/broom.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">broom</b><p>Sweep the kitchen floor with a broom.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/mop.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">mop</b><p>Use a mop to clean the wet floor.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/vacuum-cleaner.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">vacuum cleaner</b><p>The vacuum cleaner is so loud I can’t hear the TV.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/bucket.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">bucket</b><p>Fill the bucket with warm water and soap.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/spray-bottle.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">spray bottle</b><p>Spray the window with cleaner and wipe it with a cloth.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/trash-can.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">trash can</b><span class="v-alt">UK: bin</span><p>The trash can is full. Can you take it out?</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/detergent.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">detergent</b><p>Add some detergent and start the washing machine.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/laundry-basket.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">laundry basket</b><p>Put your dirty socks in the laundry basket, not on the floor!</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/scrub-brush.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">scrub brush</b><p>Use a scrub brush to clean the dirty tiles.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/sponge.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">sponge</b><p>Wash the dishes with a soft sponge.</p></div></li>
+              </ul>
+            </section>
+            <section class="part" id="hv-home-office">
+              <div class="part-head"><span class="part-n">Part 8 · Place 7 of 9</span><h3>Home Office</h3></div>
+              <div class="place-intro"><span class="ico ico-lg"><img src="img/vocabulary/household/place-home-office.png" alt="" width="56" height="56" loading="lazy"></span><p class="note">Where we work and study from home</p></div>
+              <ul class="vocab">
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/desk.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">desk</b><p>I work at my desk from nine to five.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/office-chair.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">office chair</b><p>A good office chair is important for your back.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/laptop.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">laptop</b><p>I left my laptop on the kitchen table.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/monitor.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">monitor</b><span class="v-alt">Also: screen</span><p>I use two monitors to work faster.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/keyboard.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">keyboard</b><p>My keyboard stopped working this morning.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/mouse.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">mouse</b><span class="v-alt">Plural: mice</span><p>I prefer a wireless mouse to a touchpad.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/printer.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">printer</b><p>The printer is out of paper again.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/headphones.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">headphones</b><p>I wear headphones during video calls to block out noise.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/desk-lamp.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">desk lamp</b><p>Turn on the desk lamp. It’s getting dark.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/notebook.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">notebook</b><p>I write my to-do list in a notebook.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/router.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">router</b><span class="v-alt">Also: Wi-Fi router</span><p>Restart the router if the Wi-Fi stops working.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/speaker.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">speaker</b><p>She plays music on a Bluetooth speaker while she works.</p></div></li>
+              </ul>
+            </section>
+            <section class="part" id="hv-around-the-house">
+              <div class="part-head"><span class="part-n">Part 9 · Place 8 of 9</span><h3>Around the House</h3></div>
+              <div class="place-intro"><span class="ico ico-lg"><img src="img/vocabulary/household/place-around-the-house.png" alt="" width="56" height="56" loading="lazy"></span><p class="note">Doors, windows, stairs and everyday essentials</p></div>
+              <ul class="vocab">
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/front-door.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">front door</b><p>Please lock the front door when you leave.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/doorbell.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">doorbell</b><p>Someone rang the doorbell. Can you get it?</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/key.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">key</b><p>I can’t find my keys! Did you see them?</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/window.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">window</b><p>Open the window. It’s stuffy in here.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/stairs.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">stairs</b><span class="v-alt">Also: staircase</span><p>Our bedroom is at the top of the stairs.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/mailbox.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">mailbox</b><span class="v-alt">UK: letterbox</span><p>I checked the mailbox, but there was only a bill.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/light-bulb.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">light bulb</b><p>The light bulb in the hallway just burned out.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/socket.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">socket</b><span class="v-alt">US: outlet</span><p>There’s only one socket in this room.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/plug.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">plug</b><span class="v-alt">Verb: plug in / unplug</span><p>Put the plug into the socket and charge your phone.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/fan.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">fan</b><p>Turn on the fan. It’s really hot in here.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/ladder.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">ladder</b><p>I need a ladder to change the light bulb.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/toolbox.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">toolbox</b><p>Dad keeps a hammer and screwdrivers in his toolbox.</p></div></li>
+              </ul>
+            </section>
+            <section class="part" id="hv-garden-outdoors">
+              <div class="part-head"><span class="part-n">Part 10 · Place 9 of 9</span><h3>Garden &amp; Outdoors</h3></div>
+              <div class="place-intro"><span class="ico ico-lg"><img src="img/vocabulary/household/place-garden-outdoors.png" alt="" width="56" height="56" loading="lazy"></span><p class="note">The yard, the garage and the patio</p></div>
+              <ul class="vocab">
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/fence.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">fence</b><p>Our neighbors painted their fence white.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/garage.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">garage</b><p>He parked the car in the garage.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/wheelbarrow.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">wheelbarrow</b><p>He carried the soil in a wheelbarrow.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/lawn-mower.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">lawn mower</b><p>I mow the lawn with a lawn mower every weekend.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/shovel.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">shovel</b><p>Grab a shovel and help me dig this hole.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/watering-can.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">watering can</b><p>Fill the watering can and water the roses.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/flower-pot.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">flower pot</b><p>She planted tulips in a flower pot on the balcony.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/barbecue.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">barbecue</b><span class="v-alt">US: grill</span><p>We’re having a barbecue on Saturday. Want to come?</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/garden-bench.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">garden bench</b><p>We sat on the garden bench and watched the sunset.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/swimming-pool.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">swimming pool</b><p>The kids spend all summer in the swimming pool.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/tree.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">tree</b><p>There’s an old apple tree in the backyard.</p></div></li>
+                <li class="v-card"><span class="ico"><img src="img/vocabulary/household/picnic-table.png" alt="" width="64" height="64" loading="lazy"></span><div class="v-text"><b class="v-word" lang="en">picnic table</b><p>Let’s have lunch at the picnic table.</p></div></li>
+              </ul>
+            </section>
+            <section class="part" id="hv-describing">
+              <div class="part-head"><span class="part-n">Part 11 · Language in use</span><h3>Describing your home</h3></div>
+              <div class="cols">
+                <div class="box"><span class="tag">spacious / cramped</span><p class="big">Our living room is spacious, but the bathroom is cramped.</p></div>
+                <div class="box"><span class="tag">tidy / messy</span><p class="big">Her desk is always tidy, but my room is messy.</p></div>
+                <div class="box"><span class="tag">modern / old-fashioned</span><p class="big">The kitchen is modern, but the furniture is old-fashioned.</p></div>
+                <div class="box"><span class="tag">bright / dark</span><p class="big">This room is bright in the morning but dark at night.</p></div>
+                <div class="box"><span class="tag">quiet / noisy</span><p class="big">The bedroom is quiet, but the street outside is noisy.</p></div>
+                <div class="box"><span class="tag">comfortable / uncomfortable</span><p class="big">This armchair is comfortable, but that chair is uncomfortable.</p></div>
+              </div>
+              <p class="callout"><strong>Tip:</strong> <em>cozy</em> is another useful word: warm, small and comfortable.</p>
+            </section>
+            <section class="part" id="hv-where">
+              <div class="part-head"><span class="part-n">Part 12 · Language in use</span><h3>Where is it?</h3></div>
+              <div class="cols cols-4">
+                <div class="box"><span class="tag">on</span><p class="big">The remote control is on the sofa.</p></div>
+                <div class="box"><span class="tag">in</span><p class="big">The milk is in the refrigerator.</p></div>
+                <div class="box"><span class="tag">under</span><p class="big">The cat is under the table.</p></div>
+                <div class="box"><span class="tag">next to</span><p class="big">The lamp is next to the bed.</p></div>
+                <div class="box"><span class="tag">between</span><p class="big">The mirror is between the two windows.</p></div>
+                <div class="box"><span class="tag">in front of</span><p class="big">The rug is in front of the fireplace.</p></div>
+                <div class="box"><span class="tag">behind</span><p class="big">The broom is behind the door.</p></div>
+                <div class="box"><span class="tag">above</span><p class="big">There’s a clock above the fireplace.</p></div>
+              </div>
+            </section>
+            <section class="part" id="hv-verbs">
+              <div class="part-head"><span class="part-n">Part 13 · Language in use</span><h3>Useful verbs at home</h3></div>
+              <div class="cols">
+                <div class="box"><span class="tag">turn on / turn off</span><p class="big">Turn off the lights when you leave the room.</p></div>
+                <div class="box"><span class="tag">plug in / unplug</span><p class="big">Unplug the iron when you’ve finished.</p></div>
+                <div class="box"><span class="tag">make the bed</span><p class="big">Please make your bed before breakfast.</p></div>
+                <div class="box"><span class="tag">set the table</span><p class="big">Can you set the table for dinner?</p></div>
+                <div class="box"><span class="tag">do the dishes</span><p class="big">I do the dishes after dinner.</p></div>
+                <div class="box"><span class="tag">do the laundry</span><p class="big">I do the laundry on Saturdays.</p></div>
+                <div class="box"><span class="tag">take out the trash</span><p class="big">Don’t forget to take out the trash tonight.</p></div>
+                <div class="box"><span class="tag">tidy up</span><p class="big">Please tidy up your room before the guests arrive.</p></div>
+              </div>
+              <p class="callout"><strong>Notice:</strong> we <em>do</em> the dishes and the laundry, we <em>make</em> the bed, we <em>set</em> the table.</p>
+            </section>
+            <section class="part" id="hv-quiz">
+              <div class="part-head"><span class="part-n">Part 14 · Quiz</span><h3>Quiz: what is it?</h3></div>
+              <p class="note">Name each object. Then check your answers.</p>
+              <ol class="quiz">
+                <li><span class="ico"><img src="img/vocabulary/household/sofa.png" alt="Object number 1" width="72" height="72" loading="lazy"></span><span class="q-n">1</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/microwave.png" alt="Object number 2" width="72" height="72" loading="lazy"></span><span class="q-n">2</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/pillow.png" alt="Object number 3" width="72" height="72" loading="lazy"></span><span class="q-n">3</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/shower.png" alt="Object number 4" width="72" height="72" loading="lazy"></span><span class="q-n">4</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/broom.png" alt="Object number 5" width="72" height="72" loading="lazy"></span><span class="q-n">5</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/laptop.png" alt="Object number 6" width="72" height="72" loading="lazy"></span><span class="q-n">6</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/key.png" alt="Object number 7" width="72" height="72" loading="lazy"></span><span class="q-n">7</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/fan.png" alt="Object number 8" width="72" height="72" loading="lazy"></span><span class="q-n">8</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/wheelbarrow.png" alt="Object number 9" width="72" height="72" loading="lazy"></span><span class="q-n">9</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/candle.png" alt="Object number 10" width="72" height="72" loading="lazy"></span><span class="q-n">10</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/hanger.png" alt="Object number 11" width="72" height="72" loading="lazy"></span><span class="q-n">11</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/ladder.png" alt="Object number 12" width="72" height="72" loading="lazy"></span><span class="q-n">12</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/refrigerator.png" alt="Object number 13" width="72" height="72" loading="lazy"></span><span class="q-n">13</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/toothbrush.png" alt="Object number 14" width="72" height="72" loading="lazy"></span><span class="q-n">14</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/iron.png" alt="Object number 15" width="72" height="72" loading="lazy"></span><span class="q-n">15</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/alarm-clock.png" alt="Object number 16" width="72" height="72" loading="lazy"></span><span class="q-n">16</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/towel.png" alt="Object number 17" width="72" height="72" loading="lazy"></span><span class="q-n">17</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/vacuum-cleaner.png" alt="Object number 18" width="72" height="72" loading="lazy"></span><span class="q-n">18</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/headphones.png" alt="Object number 19" width="72" height="72" loading="lazy"></span><span class="q-n">19</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/lawn-mower.png" alt="Object number 20" width="72" height="72" loading="lazy"></span><span class="q-n">20</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/bathtub.png" alt="Object number 21" width="72" height="72" loading="lazy"></span><span class="q-n">21</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/curtains.png" alt="Object number 22" width="72" height="72" loading="lazy"></span><span class="q-n">22</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/mailbox.png" alt="Object number 23" width="72" height="72" loading="lazy"></span><span class="q-n">23</span></li>
+                <li><span class="ico"><img src="img/vocabulary/household/blender.png" alt="Object number 24" width="72" height="72" loading="lazy"></span><span class="q-n">24</span></li>
+              </ol>
+              <details class="answers">
+                <summary>Show answers</summary>
+                <ol class="answers-2col"><li>sofa</li><li>microwave</li><li>pillow</li><li>shower</li><li>broom</li><li>laptop</li><li>key</li><li>fan</li><li>wheelbarrow</li><li>candle</li><li>hanger</li><li>ladder</li><li>refrigerator</li><li>toothbrush</li><li>iron</li><li>alarm clock</li><li>towel</li><li>vacuum cleaner</li><li>headphones</li><li>lawn mower</li><li>bathtub</li><li>curtains</li><li>mailbox</li><li>blender</li></ol>
+              </details>
+              <p class="callout"><strong>How many did you get right?</strong></p>
+            </section>
+            <section class="part" id="hv-complete">
+              <div class="part-head"><span class="part-n">Part 15 · Practice</span><h3>Complete the sentences</h3></div>
+              <div class="box"><span class="tag">Word box</span><p class="big">pillow · microwave · curtains · vacuum cleaner · towel · hanger · ladder · alarm clock</p></div>
+              <ol class="tasks">
+                <li><span>I can’t sleep without my favorite <span class="blank"></span>.</span></li>
+                <li><span>Please close the <span class="blank"></span>. The sun is too bright.</span></li>
+                <li><span>Heat your soup in the <span class="blank"></span> for two minutes.</span></li>
+                <li><span>Take a clean <span class="blank"></span> from the bathroom shelf.</span></li>
+                <li><span>I set my <span class="blank"></span> for 6 a.m. so I won’t be late.</span></li>
+                <li><span>I need a <span class="blank"></span> to change the light bulb.</span></li>
+                <li><span>Hang your jacket on a <span class="blank"></span>.</span></li>
+                <li><span>The <span class="blank"></span> is so loud that I can’t hear the TV.</span></li>
+              </ol>
+              <details class="answers">
+                <summary>Show answers</summary>
+                <ol><li>I can’t sleep without my favorite <b>pillow</b>.</li><li>Please close the <b>curtains</b>. The sun is too bright.</li><li>Heat your soup in the <b>microwave</b> for two minutes.</li><li>Take a clean <b>towel</b> from the bathroom shelf.</li><li>I set my <b>alarm clock</b> for 6 a.m. so I won’t be late.</li><li>I need a <b>ladder</b> to change the light bulb.</li><li>Hang your jacket on a <b>hanger</b>.</li><li>The <b>vacuum cleaner</b> is so loud that I can’t hear the TV.</li></ol>
+              </details>
+            </section>
+            <section class="part" id="hv-speaking">
+              <div class="part-head"><span class="part-n">Part 16 · Speaking</span><h3>Talk about your home</h3></div>
+              <ul class="talk">
+                <li>Which room do you spend the most time in? Why?</li>
+                <li>What’s your favorite piece of furniture?</li>
+                <li>Which household item can’t you live without?</li>
+                <li>Describe your bedroom. What’s in it?</li>
+                <li>What chores do you do at home every week?</li>
+                <li>What’s in your kitchen? Do you like cooking?</li>
+                <li>Is your home tidy or messy? What would you change?</li>
+                <li>Describe your dream home. What rooms does it have?</li>
+              </ul>
+              <p class="callout"><strong>Ask and answer in pairs.</strong> Use new vocabulary and full sentences.</p>
+            </section>
+            <section class="part" id="hv-role-play">
+              <div class="part-head"><span class="part-n">Part 17 · Role play</span><h3>A house tour</h3></div>
+              <ol class="dialogue">
+                <li class="d-agent"><b>Agent</b><span>Welcome! This is the living room. It has a big window and a fireplace.</span></li>
+                <li class="d-visitor"><b>Visitor</b><span>It’s so bright! Is there a bookshelf for my books?</span></li>
+                <li class="d-agent"><b>Agent</b><span>Yes, the bookshelf is next to the sofa. The rug is in front of the fireplace.</span></li>
+                <li class="d-visitor"><b>Visitor</b><span>Lovely. What’s the kitchen like?</span></li>
+                <li class="d-agent"><b>Agent</b><span>It’s spacious and modern, with a dishwasher, an oven and a microwave.</span></li>
+                <li class="d-visitor"><b>Visitor</b><span>And the bedrooms?</span></li>
+                <li class="d-agent"><b>Agent</b><span>They’re at the top of the stairs. Each one has a wardrobe and a chest of drawers.</span></li>
+                <li class="d-visitor"><b>Visitor</b><span>Great! Is there a garden?</span></li>
+                <li class="d-agent"><b>Agent</b><span>Yes, with a garage and a barbecue area. Shall we go outside?</span></li>
+              </ol>
+              <p class="callout"><strong>Your turn:</strong> swap roles, then show your own home!</p>
+            </section>
+            <section class="part" id="hv-wrap-up">
+              <div class="part-head"><span class="part-n">Part 18 · Wrap-up</span><h3>Great work today!</h3></div>
+              <div class="cols cols-3">
+                <div class="box"><span class="tag">108 words</span><p>Nine places in the house, from the living room to the garden.</p></div>
+                <div class="box"><span class="tag">Useful phrases</span><p>Prepositions, adjectives and verbs for talking about home.</p></div>
+                <div class="box"><span class="tag">Homework</span><p class="big">Write 10 sentences about your home. Use at least 10 new words.</p></div>
+              </div>
+              <p class="callout"><strong>See you next class!</strong></p>
+            </section>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 </main>

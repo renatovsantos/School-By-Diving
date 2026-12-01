@@ -289,8 +289,9 @@ const nameOf = (id) => { const s = students.find((x) => x.id === id); return s ?
 
 async function startAdmin() {
   view("admin");
-  await loadAttendance();
-  await Promise.all([loadStudents(), loadClasses()]);
+  // Alunos antes das aulas: a lista de aulas usa os nomes e o filtro por aluno.
+  await Promise.all([loadAttendance(), loadStudents()]);
+  await loadClasses();
 }
 
 async function loadAttendance() {
@@ -310,12 +311,30 @@ $$("[data-when]").forEach((b) => b.addEventListener("click", () => {
   loadClasses();
 }));
 
+/* ---------- Filtro de aulas por aluno ---------- */
+const filterSel = $("#filter-student");
+function fillFilter() {
+  const cur = filterSel.value;
+  filterSel.replaceChildren(el("option", { value: "", text: "Todos os alunos" }));
+  students.forEach((s) => filterSel.append(el("option", { value: s.id, text: s.name + (s.active ? "" : " (inativo)") })));
+  filterSel.value = students.some((s) => s.id === cur) ? cur : "";
+}
+filterSel.addEventListener("change", loadClasses);
+
+/* Abre a aba Aulas já filtrada por um aluno (botão "Aulas" na lista de alunos). */
+function showClassesOf(id) {
+  filterSel.value = id;
+  $("[data-tab=classes]").click();
+  loadClasses();
+}
+
 /* ---------- Alunos ---------- */
 async function loadStudents() {
   const snap = await getDocs(collection(db, "students"));
   students = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()))
     .sort((a, b) => (a.name || "").localeCompare(b.name || "", "pt-BR"));
   $("#count-students").textContent = students.filter((s) => s.active).length + " ativos";
+  fillFilter();
   renderStudents();
 }
 
@@ -342,6 +361,7 @@ function renderStudents() {
       ]),
       el("div", { class: "stu-ctl" }, [
         level,
+        el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Aulas", onclick: () => showClassesOf(s.id) }),
         el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Frequência", onclick: () => openHistory(s) }),
         el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Reenviar senha", onclick: async (e) => {
           const b = e.currentTarget;
@@ -403,15 +423,34 @@ $("#student-form").addEventListener("submit", async (e) => {
 /* ---------- Aulas ---------- */
 async function loadClasses() {
   const ref = collection(db, "classes");
-  const today = Timestamp.fromDate(startOfToday());
-  const q = when === "next"
-    ? query(ref, where("start", ">=", today), orderBy("start"), limit(200))
-    : query(ref, where("start", "<", today), orderBy("start", "desc"), limit(100));
-  const snap = await getDocs(q);
-  const classes = snap.docs.map(readClass);
-  if (when === "next") $("#count-classes").textContent = classes.filter((c) => c.status !== "canceled").length + " agendadas";
+  const todayDate = startOfToday();
+  const today = Timestamp.fromDate(todayDate);
+  const sid = filterSel.value;
+  let classes;
+  if (sid) {
+    // Um aluno: todas as aulas dele (sem limite), separadas por período aqui mesmo.
+    const snap = await getDocs(query(ref, where("studentIds", "array-contains", sid)));
+    classes = snap.docs.map(readClass)
+      .filter((c) => (when === "next" ? c.start >= todayDate : c.start < todayDate))
+      .sort((a, b) => (when === "next" ? a.start - b.start : b.start - a.start));
+  } else {
+    const q = when === "next"
+      ? query(ref, where("start", ">=", today), orderBy("start"), limit(200))
+      : query(ref, where("start", "<", today), orderBy("start", "desc"), limit(100));
+    classes = (await getDocs(q)).docs.map(readClass);
+    if (when === "next") { const n = classes.filter((c) => c.status !== "canceled").length; $("#count-classes").textContent = n + (n === 1 ? " agendada" : " agendadas"); }
+  }
+  const info = $("#filter-info");
+  info.hidden = !sid;
+  if (sid) {
+    const n = classes.filter((c) => c.status !== "canceled").length;
+    info.textContent = nameOf(sid) + ": " + n + (n === 1 ? " aula " : " aulas ") + (when === "next" ? (n === 1 ? "agendada" : "agendadas") : (n === 1 ? "anterior" : "anteriores"))
+      + " · " + freqText(freq(attendance.filter((a) => a.studentId === sid)));
+  }
   renderClasses($("#adm-classes"), classes, {
-    empty: when === "next" ? "Nenhuma aula agendada. Clique em \"Agendar aula\"." : "Nenhuma aula anterior.",
+    empty: sid
+      ? (when === "next" ? "Nenhuma aula agendada para " + nameOf(sid) + "." : "Nenhuma aula anterior de " + nameOf(sid) + ".")
+      : (when === "next" ? "Nenhuma aula agendada. Clique em \"Agendar aula\"." : "Nenhuma aula anterior."),
     names: nameOf,
     actions: (c) => {
       const out = [];

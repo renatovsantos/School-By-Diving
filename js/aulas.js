@@ -3,7 +3,7 @@
 (function () {
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-  const LEVELS = ["basic", "intermediate", "advanced"];
+  const LEVELS = ["basic", "intermediate", "advanced", "vocabulary"]; // "vocabulary" é um tema, separado dos níveis
 
   /* ---------- Medidor de profundidade e altura do cabeçalho ---------- */
   let ticking = false;
